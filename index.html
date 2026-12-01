@@ -27,9 +27,9 @@ footer{text-align:center;color:#a0aec0;font-size:12px}
 <p style="color:#fbbf24">DEMO MODE - NOT CONNECTED</p>
 <h2>Trading Dashboard</h2>
 <div class="grid">
-<div class="card"><p>Simulated Balance</p><div class="amount">$500.00</div></div>
+<div class="card"><p>Simulated Balance</p><div class="amount">$5,000.00</div></div>
 <div class="card"><p>Demo Profit / Loss</p><div class="amount">$0.00</div></div>
-<div class="card"><p>Risk Per Trade</p><div class="amount">$2.50</div></div>
+<div class="card"><p>Risk Per Trade</p><div class="amount">$25.00</div></div>
 <div class="card"><p>Open Trades</p><div class="amount">0</div></div>
 </div>
 <div class="card">
@@ -43,7 +43,7 @@ footer{text-align:center;color:#a0aec0;font-size:12px}
 </div>
 <div class="card">
 <h2>Risk Calculator</h2>
-<p>Account: $500 | Risk: 0.5%</p>
+<p>Account: $5,000 | Risk: 0.5%</p>
 <label for="entry">Entry Price ($)</label>
 <input id="entry" type="number" step="0.01" placeholder="25.00">
 <label for="stop">Stop Loss ($)</label>
@@ -55,7 +55,7 @@ footer{text-align:center;color:#a0aec0;font-size:12px}
 <div class="card">
 <h2>Risk Management</h2>
 <p>Maximum planned risk per trade: 0.5%</p>
-<p>Daily loss limit: 3%</p>
+<p>Daily loss limit: 3% ($150 at starting balance)</p>
 <p>Stop after 3 consecutive losses.</p>
 <p>No leverage. Manual trade approval required.</p>
 <p>Planned rules, not yet enforced by a trading engine.</p>
@@ -69,7 +69,7 @@ const r=document.getElementById("result");
 if(!Number.isFinite(e)||!Number.isFinite(s)||e<=0||s<=0||s>=e){
 r.textContent="Enter valid prices with stop below entry.";return;
 }
-const n=Math.floor(Math.min(2.5/(e-s),500/e));
+const n=Math.floor(Math.min(25/(e-s),5000/e));
 r.textContent="Maximum shares: "+n+" | Cost: $"+(n*e).toFixed(2)+" | Planned risk: $"+(n*(e-s)).toFixed(2);
 }
 </script>
